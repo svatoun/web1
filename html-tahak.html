@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HTML — tahák pro začátečníky</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f1f5f9; color: #172b40; font: 16px/1.6 system-ui, sans-serif; }
+    header, main, footer { max-width: 1100px; margin: auto; padding: 24px; }
+    header { padding-top: 48px; }
+    h1 { margin: 0; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.2; }
+    h2 { margin: 0 0 16px; font-size: 1.3rem; }
+    h3 { font-size: 1rem; }
+    p { margin: 12px 0; }
+    a { color: #075aab; text-underline-offset: 3px; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 24px; }
+    main { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    section { background: white; border: 1px solid #d5dfe9; border-radius: 12px; padding: 24px; min-width: 0; }
+    .wide { grid-column: 1 / -1; }
+    code { font-family: ui-monospace, Consolas, monospace; font-size: .9em; }
+    :not(pre) > code { background: #eef2f6; padding: 2px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+    pre { overflow-x: auto; background: #142b40; color: #eff7ff; padding: 16px; border-radius: 8px; line-height: 1.5; }
+    .preview { border-left: 3px solid #159b89; padding: 4px 16px; margin: 16px 0 0; }
+    .preview p { margin: 6px 0; }
+    .label { color: #426078; font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
+    .table-wrap { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { text-align: left; padding: 10px; border-bottom: 1px solid #d5dfe9; vertical-align: top; }
+    th { background: #eef2f6; }
+    li + li { margin-top: 6px; }
+    footer { color: #426078; padding-bottom: 40px; font-size: .9rem; }
+    @media (max-width: 720px) { main { grid-template-columns: 1fr; } header, main, footer { padding: 16px; } section { padding: 18px; } }
+    @media print {
+      body { background: white; color: black; font-size: 10pt; }
+      header { padding-top: 0; }
+      nav { display: none; }
+      main { display: block; }
+      section { break-inside: avoid; margin-bottom: 12px; padding: 12px; }
+      pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #eee; color: black; }
+      a { color: black; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="label">Rychlá pomůcka pro první web</p>
+    <h1>HTML tahák</h1>
+    <p>HTML popisuje obsah a strukturu stránky. CSS upravuje vzhled a JavaScript přidává chování.</p>
+    <nav aria-label="Obsah taháku">
+      <a href="#kostra">Kostra stránky</a>
+      <a href="#znacky">Značky</a>
+      <a href="#text">Text</a>
+      <a href="#odkazy">Odkazy a obrázky</a>
+      <a href="#seznamy">Seznamy</a>
+      <a href="#tabulky">Tabulky</a>
+      <a href="#chyby">Na co si dát pozor</a>
+    </nav>
+  </header>
+  <main>
+    <section id="kostra">
+      <h2>01 / Kostra stránky</h2>
+      <pre><code>&lt;!doctype html&gt;
+&lt;html lang="cs"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport"
+        content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Moje stránka&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Ahoj, světe!&lt;/h1&gt;
+  &lt;p&gt;Můj první odstavec.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      <p><code>head</code> obsahuje údaje o stránce; <code>body</code> její viditelný obsah. <code>title</code> je název na kartě prohlížeče.</p>
+      <p>Ulož jako <code>moje-stranka.html</code> a otevři v prohlížeči.</p>
+    </section>
+
+    <section id="znacky">
+      <h2>02 / Jak číst značku</h2>
+      <pre><code>&lt;a href="start.html"&gt;Úvod&lt;/a&gt;
+ ↑        ↑             ↑    ↑
+značka  atribut       obsah  konec</code></pre>
+      <p>Párová značka má začátek a konec: <code>&lt;p&gt;Ahoj&lt;/p&gt;</code>. Atribut přidává vlastnost a zapisuje se do úvodní značky.</p>
+      <p>Vnořené značky uzavírej v opačném pořadí:</p>
+      <pre><code>&lt;p&gt;Tohle je &lt;strong&gt;důležité&lt;/strong&gt;.&lt;/p&gt;</code></pre>
+      <p><code>img</code>, <code>br</code>, <code>hr</code> a <code>meta</code> nemají obsah ani koncovou značku.</p>
+      <h3>Poznámka ve zdrojovém kódu</h3>
+      <pre><code>&lt;!-- Tento komentář se na stránce nezobrazí. --&gt;</code></pre>
+      <p>Komentáře jsou stále viditelné ve zdrojovém kódu — nepatří do nich hesla.</p>
+    </section>
+
+    <section id="text" class="wide">
+      <h2>03 / Text a nadpisy</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Zápis</th><th scope="col">K čemu slouží</th><th scope="col">Ukázka</th></tr></thead>
+          <tbody>
+            <tr><td><code>&lt;h1&gt;Název&lt;/h1&gt;</code></td><td>Hlavní nadpis; podnadpisy mají úrovně h2 až h6.</td><td><b>Název</b></td></tr>
+            <tr><td><code>&lt;p&gt;Odstavec.&lt;/p&gt;</code></td><td>Samostatný odstavec textu.</td><td>Odstavec.</td></tr>
+            <tr><td><code>&lt;strong&gt;Pozor&lt;/strong&gt;</code></td><td>Důležitost, obvykle tučně.</td><td><strong>Pozor</strong></td></tr>
+            <tr><td><code>&lt;em&gt;opravdu&lt;/em&gt;</code></td><td>Slovní důraz, obvykle kurzívou.</td><td><em>opravdu</em></td></tr>
+            <tr><td><code>&lt;b&gt;Pojem&lt;/b&gt;</code></td><td>Upozornění na text bez přidání důležitosti.</td><td><b>Pojem</b></td></tr>
+            <tr><td><code>&lt;i&gt;Homo sapiens&lt;/i&gt;</code></td><td>Odlišený text, například odborný název.</td><td><i>Homo sapiens</i></td></tr>
+            <tr><td><code>&lt;code&gt;count&lt;/code&gt;</code></td><td>Úryvek počítačového kódu.</td><td><code>count</code></td></tr>
+            <tr><td><code>První&lt;br&gt;Druhý</code></td><td>Zalomení řádku uvnitř textu.</td><td>První<br>Druhý</td></tr>
+            <tr><td><code>&lt;hr&gt;</code></td><td>Tematický předěl, obvykle čára.</td><td><hr></td></tr>
+            <tr><td><code>&lt;pre&gt;A  B&lt;/pre&gt;</code></td><td>Zachová mezery a nové řádky.</td><td><code style="white-space: pre">A  B</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="odkazy">
+      <h2>04 / Odkazy a obrázky</h2>
+      <pre><code>&lt;a href="https://cs.wikipedia.org"&gt;
+  Wikipedie
+&lt;/a&gt;
+&lt;a href="start.html"&gt;Moje úvodní stránka&lt;/a&gt;
+&lt;a href="#text"&gt;Přejít na přehled textu&lt;/a&gt;</code></pre>
+      <p><code>href</code> určuje cíl: webovou adresu, místní soubor nebo část stránky s daným <code>id</code>.</p>
+      <pre><code>&lt;img src="kocka.jpg"
+     alt="Mourovatá kočka spí na polštáři"
+     width="300"&gt;</code></pre>
+      <p><code>src</code> je cesta k obrázku. Soubor zde leží vedle HTML. <code>alt</code> stručně popisuje obrázek pro čtečky i při chybě načítání.</p>
+    </section>
+
+    <section id="seznamy">
+      <h2>05 / Seznamy</h2>
+      <p><code>ul</code> vytváří odrážky, <code>ol</code> číslování. Každá položka má značku <code>li</code>.</p>
+      <pre><code>&lt;ul&gt;
+  &lt;li&gt;Sport&lt;/li&gt;
+  &lt;li&gt;Hudba&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;Napiš HTML.&lt;/li&gt;
+  &lt;li&gt;Otevři stránku.&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+      <div class="preview">
+        <span class="label">Výsledek číslovaného seznamu</span>
+        <ol><li>Napiš HTML.</li><li>Otevři stránku.</li></ol>
+      </div>
+    </section>
+
+    <section id="tabulky">
+      <h2>06 / Tabulky</h2>
+      <pre><code>&lt;table&gt;
+  &lt;caption&gt;Plán kroužků&lt;/caption&gt;
+  &lt;tr&gt;
+    &lt;th scope="col"&gt;Den&lt;/th&gt;
+    &lt;th scope="col"&gt;Kroužek&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;Pondělí&lt;/td&gt;
+    &lt;td&gt;Robotika&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+      <p><code>tr</code> je řádek, <code>th</code> buňka záhlaví a <code>td</code> datová buňka. <code>caption</code> tabulku pojmenuje. Ohraničení se nastavuje pomocí CSS.</p>
+      <div class="preview">
+        <table>
+          <caption>Plán kroužků</caption>
+          <tr><th scope="col">Den</th><th scope="col">Kroužek</th></tr>
+          <tr><td>Pondělí</td><td>Robotika</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <section id="chyby">
+      <h2>07 / Na co si dát pozor</h2>
+      <ul>
+        <li><strong>Mezery:</strong> více mezer a odřádkování v běžném textu se sloučí. Pro odstavce používej <code>p</code>.</li>
+        <li><strong>Nadpisy:</strong> úroveň vybírej podle struktury obsahu, velikost upravuj v CSS.</li>
+        <li><strong>Cesty:</strong> zkontroluj název souboru, složku i velikost písmen.</li>
+        <li><strong>Uvozovky:</strong> hodnoty atributů piš například <code>href="start.html"</code>.</li>
+      </ul>
+      <h3>Jak vypsat znaky používané v HTML</h3>
+      <pre><code>&amp;lt;    → &lt;
+&amp;gt;    → &gt;
+&amp;amp;   → &amp;
+&amp;nbsp;  → nezlomitelná mezera</code></pre>
+      <p>Pro zobrazení <code>&lt;p&gt;</code> jako textu tedy napiš <code>&amp;lt;p&amp;gt;</code>.</p>
+    </section>
+  </main>
+  <footer>
+    <p>Inspirace k základním značkám: <a href="https://www.umimeinformatiku.cz/cviceni-zaklady-html">Umíme informatiku — HTML: základy</a>. Vlastní příklady doplňují kostru dokumentu, seznamy a tabulky.</p>
+    <p>Tahák funguje i bez internetu. Pro tisk použij Ctrl+P (na Macu ⌘+P).</p>
+  </footer>
+</body>
+</html>

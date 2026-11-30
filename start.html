@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <title>Moje první stránka</title>
+  <style>
+    table { border-collapse: collapse; }
+    th, td { border: 1px solid #999; padding: 8px 16px; }
+  </style>
+</head>
+<body>
+  <h1>První HTML</h1>
+
+  <!-- Nainstalovat Extension "Live Preview" od Microsoftu -->
+
+  <p>Tohle je moje první webová stránka.</p>
+
+  <!--
+    U05: Vymysli si jak ma vypadat Tvuj avatar .. klidne muzes pouzit i svoje foto.
+    Do uvodu vloz obrazek sveho avatara, a dopln kratky popisek. Napr.
+
+    Johnny, 16 lety karatista, studuje stredni bojovou skolu v Kladne. Nebezpecny nejen
+    svym nepratelum, ale take sobe.
+  -->
+
+  <!-- 
+  
+    U01: Popis svoje konicky nebo zajmy (klidne i cteni). Zvyrazni nazev ...
+    ... a 1-2 vety, ktere konicek / zajem vystihuji, popisuji.
+  -->
+  <h2>Moje koníčky</h2>
+  <ul>
+    <li>Sport</li>
+    <li>Hudba</li>
+    <li>Programování</li>
+  </ul>
+
+  <!-- 
+    U06: Vyber si jednu zajmovou cinnost a udelej o ni samostatnou stranku. Do nove stranky okopiruj uvod tohoto souboru az po <h1>....</h1>,
+    nezapomen uzavrit <body> a <html> tagy.
+
+    Udelej odkaz na ni z teto stranky.
+   -->
+
+  <h2>Plán na týden</h2>
+  <!-- 
+    U02: Vytvoř tabulku s plánem na týden. Zvyrazni nazev tabulky a sloupců.
+    U03: Pridej do tabulky DALSI sloupec nadepsany "Termin" nebo "Čas" a vypln ho u jednotlivych
+    radku.
+
+    U04: Jestli ma Tvuj krouzek, nebo klub nejake WWW stranky, udelej odkaz na ne. 
+    Zvyrazni nazev odkazu a udelej ho klikatelny.
+  -->
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Den</th>
+        <th scope="col">Koníček</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Pondělí</td>
+        <td>Sport</td>
+      </tr>
+      <tr>
+        <td>Středa</td>
+        <td>Hudba</td>
+      </tr>
+      <tr>
+        <td>Pátek</td>
+        <td>Programování</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>
+    Navštiv <a href="https://cs.wikipedia.org">Wikipedii</a>.
+  </p>
+
+  <!-- Tohle je jen na ukazku, skriptovat stranky budeme az casem -->
+  <script type="module" src="/src/start.ts"></script>
+</body>
+</html>
